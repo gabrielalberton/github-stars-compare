@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Stars Compare",
+  "version": "0.1.0",
+  "description": "Compare o crescimento de estrelas de múltiplos repositórios do GitHub em um gráfico multilinha.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://github.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg",
+      "48": "icons/icon.svg",
+      "128": "icons/icon.svg"
+    }
+  }
+}

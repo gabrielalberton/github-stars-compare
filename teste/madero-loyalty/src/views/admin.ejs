@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<h2>Admin • Programa Madero</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Configurações</h3>
+    <form method="post" action="/admin/settings" class="inline-form">
+      <label>Pontos por R$<input step="0.01" name="points_per_brl" type="number" value="<%= settings.points_per_brl %>" required /></label>
+      <label>Cashback %<input step="0.1" name="cashback_percent" type="number" value="<%= settings.cashback_percent %>" required /></label>
+      <button class="btn-sm" type="submit">Salvar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Creditar Pontos/Cashback</h3>
+    <form method="post" action="/admin/credit" class="inline-form">
+      <label>Email do cliente<input name="email" type="email" required /></label>
+      <label>Valor da compra (R$)<input step="0.01" name="amount_brl" type="number" required /></label>
+      <button class="btn-sm" type="submit">Creditar</button>
+    </form>
+    <p class="muted">Calcula pontos e cashback conforme as configurações.</p>
+  </div>
+
+  <div class="card">
+    <h3>Recompensas</h3>
+    <form method="post" action="/admin/reward" class="inline-form">
+      <label>Nome<input name="name" required /></label>
+      <label>Descrição<input name="description" /></label>
+      <label>Custo em pontos<input name="points_cost" type="number" required /></label>
+      <button class="btn-sm" type="submit">Adicionar</button>
+    </form>
+    <ul class="list">
+      <% rewards.forEach(r => { %>
+        <li class="list-item">
+          <div>
+            <strong><%= r.name %></strong>
+            <div class="muted"><%= r.description || '' %></div>
+          </div>
+          <div>
+            <span class="tag"><%= r.points_cost %> pts</span>
+            <form method="post" action="/admin/reward/<%= r.id %>/toggle" style="display:inline">
+              <button class="btn-sm"><%= r.active ? 'Desativar' : 'Ativar' %></button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Clientes</h3>
+    <table class="table">
+      <thead><tr><th>Nome</th><th>Email</th><th>Admin</th></tr></thead>
+      <tbody>
+        <% users.forEach(u => { %>
+          <tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.is_admin ? 'sim' : 'não' %></td></tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+

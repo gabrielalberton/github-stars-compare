@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+<h2>Olá, <%= user.name %>!</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Saldo de Pontos</h3>
+    <div class="points"><%= points %> pts</div>
+    <p class="muted">Use seus pontos para resgatar recompensas.</p>
+  </div>
+  <div class="card">
+    <h3>Recompensas</h3>
+    <ul class="list">
+      <% rewards.forEach(r => { %>
+        <li class="list-item">
+          <div>
+            <strong><%= r.name %></strong>
+            <div class="muted"><%= r.description || '' %></div>
+          </div>
+          <div>
+            <span class="tag"><%= r.points_cost %> pts</span>
+            <% if (points >= r.points_cost) { %>
+              <form method="post" action="/redeem/<%= r.id %>" style="display:inline">
+                <button class="btn-sm">Resgatar</button>
+              </form>
+            <% } else { %>
+              <button class="btn-sm" disabled>Indisponível</button>
+            <% } %>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Atividade recente</h3>
+    <ul class="list">
+      <% txs.forEach(t => { %>
+        <li class="list-item">
+          <div>
+            <strong><%= t.type %></strong>
+            <div class="muted"><%= t.description || '' %></div>
+          </div>
+          <div>
+            <% if (t.type === 'earn') { %>
+              <span class="tag green">+<%= t.points %> pts</span>
+            <% } else if (t.type === 'redeem') { %>
+              <span class="tag red">-<%= t.points %> pts</span>
+            <% } else { %>
+              <span class="tag">R$ <%= (t.amount||0).toFixed(2) %></span>
+            <% } %>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+  <% if (isAdmin) { %>
+    <div class="card warning">
+      <h3>Você é admin</h3>
+      <p>Gerencie o programa e credite pontos no painel <a href="/admin">Admin</a>.</p>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>
+

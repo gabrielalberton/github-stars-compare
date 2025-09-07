@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Stars Compare</title>
+    <link rel="stylesheet" href="vendor/uPlot.min.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="search">
+        <input id="repoSearch" type="text" placeholder="Pesquisar repositório (owner/name)" autocomplete="off" />
+        <ul id="searchDropdown" class="dropdown hidden"></ul>
+      </div>
+      <label><input type="checkbox" id="chkTimeline" /> Alinhar timeline</label>
+      <label><input type="checkbox" id="chkDark" /> Tema escuro</label>
+    </header>
+
+    <section class="chart">
+      <img id="starSvg" alt="Star History" />
+      <div id="loading" class="loading hidden"><div class="spinner"></div></div>
+      <div id="legend"></div>
+      <div id="tooltip" class="tooltip hidden"></div>
+    </section>
+
+    <!-- controls moved to header -->
+
+    <section class="status">
+      <div id="status"></div>
+    </section>
+
+    <div id="scrollArea"></div>
+
+    <!-- Token Modal -->
+    <div id="tokenModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tokenTitle">
+      <div class="modal">
+        <h2 id="tokenTitle">Adicionar Token de Acesso do GitHub</h2>
+        <p>
+          O Star-history usa a API do GitHub para obter metadados dos repositórios. Você pode ver esta tela porque atingiu o limite de requisições da API do GitHub.
+        </p>
+        <p>
+          Para remover essa limitação, informe um token de acesso pessoal (PAT). Se ainda não tiver um, crie um e cole no campo abaixo (não é necessário escopo para seus dados pessoais).
+        </p>
+        <label for="tokenInput">Token GitHub (PAT):</label>
+        <div class="token-row">
+          <input id="tokenInput" type="password" placeholder="ghp_xxx..." />
+          <button id="toggleToken" title="Mostrar/ocultar">👁️</button>
+          <button id="saveToken">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/uPlot.iife.min.js"></script>
+    <script src="popup.js" type="module"></script>
+  </body>
+  </html>
