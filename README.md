@@ -34,4 +34,4 @@ Notas
 
 Licença
 -------
-Livre para uso. Ajuste a licença conforme sua preferência no repositório público.
+Livre para uso.
